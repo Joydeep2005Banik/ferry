@@ -3,6 +3,16 @@
 All notable changes to Ferry are listed here. Versions follow
 [Semantic Versioning](https://semver.org/); 0.x releases are public betas.
 
+## [0.9.2] - 2026-12-14
+
+### Added
+
+- Firefox support. Ferry's connect step has an **Add to Firefox** button. It opens a file signed by Mozilla, and Firefox asks once whether to add Ferry Connector. There is no Developer mode and no folder to pick.
+
+### Changed
+
+- The extension's popup builds its icon with DOM calls instead of markup strings, and the Firefox manifest declares that no data is collected.
+
 ## [0.9.1] - 2026-12-09
 
 ### Fixed

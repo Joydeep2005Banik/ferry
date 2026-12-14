@@ -22,7 +22,7 @@ EXT = REPO / "extension"
 
 def test_identity_constants():
     assert app_config.APP_NAME == "Ferry" and app_config.WINDOW_TITLE == "Ferry"
-    assert app_config.APP_ID == "ferry" and app_config.APP_VERSION == "0.9.1"
+    assert app_config.APP_ID == "ferry" and app_config.APP_VERSION == "0.9.2"
     assert app_config.DATA_DIR_NAME == ".ferry"
     assert app_config.LEGACY_DATA_DIR_NAME == ".playlist_migrator"
     assert app_config.APP_DATA_DIR == os.path.join(os.path.expanduser("~"), ".ferry")
@@ -183,9 +183,9 @@ def test_extension_icons_are_the_app_icon(size):
     assert ours == (REPO / "assets" / "icons" / f"app-icon-{size}.png").read_bytes()
 
 
-def test_install_guide_offers_exactly_chrome_edge_and_brave():
+def test_install_guide_offers_chrome_edge_brave_and_firefox():
     from src.ui import extension_install as ei
-    assert list(ei.BROWSERS) == ["chrome", "edge", "brave"]
+    assert list(ei.BROWSERS) == ["chrome", "edge", "brave", "firefox"]
     assert ei.BROWSERS["brave"][1] == "brave://extensions"
     page = Mock()
     page.theme_mode = None

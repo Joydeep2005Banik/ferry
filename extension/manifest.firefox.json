@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Ferry Connector",
   "short_name": "Ferry",
-  "version": "0.9.0",
+  "version": "0.9.2",
   "description": "Lets the Ferry app on this computer use your YouTube Music sign-in. Nothing leaves your computer.",
   "permissions": [
     "cookies",
@@ -29,7 +29,12 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "connector@ferry.satwikbasu",
-      "strict_min_version": "115.0"
+      "strict_min_version": "115.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
     }
   },
   "icons": {

@@ -98,7 +98,7 @@ The [install guide](https://satwikbasu.github.io/ferry/install-windows.html#bloc
 ## How it works
 
 1. **Connect Spotify.** You make your own free Spotify app (about two minutes, and Ferry shows you how), so you are never stuck behind someone else's limits.
-2. **Connect YouTube Music.** A small browser helper, Ferry Connector, hands Ferry your YouTube Music sign-in. It works in Chrome, Edge and Brave.
+2. **Connect YouTube Music.** A small browser helper, Ferry Connector, hands Ferry your YouTube Music sign-in. It works in Chrome, Edge, Brave and Firefox.
 3. **Pick playlists and go.** Ferry finds each song on YouTube Music and adds it to a matching playlist.
 
 The [step-by-step guide](https://satwikbasu.github.io/ferry/) has a picture for every step.
@@ -108,7 +108,7 @@ The [step-by-step guide](https://satwikbasu.github.io/ferry/) has a picture for 
 | | |
 |---|---|
 | Computer | Windows 10 or 11 (64-bit), or Linux (x86_64, with GTK 3) |
-| Browser | Chrome, Edge or Brave, for the YouTube Music helper |
+| Browser | Chrome, Edge, Brave or Firefox, for the YouTube Music helper |
 | Spotify | A Premium account (Free accounts are not supported yet) |
 | YouTube Music | A Google account signed in to music.youtube.com in that browser |
 
@@ -119,7 +119,6 @@ Ferry runs on your computer. It sends nothing to the developer, and your saved l
 ## Roadmap
 
 - A macOS version
-- Firefox support for the browser helper
 - Spotify Free accounts
 
 Ideas and bug reports are welcome in the [issues](https://github.com/satwikbasu/ferry/issues).

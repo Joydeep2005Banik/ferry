@@ -108,12 +108,13 @@
 
     var wanted = null;
     var hash = (location.hash || "").replace("#", "");
-    if (["chrome", "edge", "brave"].indexOf(hash) !== -1) wanted = hash;
+    if (["chrome", "edge", "brave", "firefox"].indexOf(hash) !== -1) wanted = hash;
     if (!wanted) { try { wanted = localStorage.getItem(KEY); } catch (e) { wanted = null; } }
     if (!wanted) {
       var ua = navigator.userAgent || "";
       if (/Edg\//.test(ua)) wanted = "edge";
       else if (navigator.brave) wanted = "brave";
+      else if (/Firefox\//.test(ua)) wanted = "firefox";
       else wanted = "chrome";
     }
     var start = tabs.filter(function (t) { return t.getAttribute("data-browser") === wanted; })[0] || tabs[0];

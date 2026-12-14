@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Add the browser helper | Ferry</title>
-  <meta name="description" content="How to add Ferry Connector to Chrome, Edge or Brave so Ferry can use your YouTube Music sign-in.">
+  <meta name="description" content="How to add Ferry Connector to Chrome, Edge, Brave or Firefox so Ferry can use your YouTube Music sign-in.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F6EFE8" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1E1B18" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="Add the browser helper | Ferry">
-  <meta property="og:description" content="How to add Ferry Connector to Chrome, Edge or Brave so Ferry can use your YouTube Music sign-in.">
+  <meta property="og:description" content="How to add Ferry Connector to Chrome, Edge, Brave or Firefox so Ferry can use your YouTube Music sign-in.">
   <meta property="og:image" content="https://satwikbasu.github.io/ferry/assets/brand/social-preview.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
@@ -51,8 +51,8 @@
       <h1>Add the browser helper</h1>
       <p class="page-intro">YouTube Music has no sign-in for apps like Ferry. So a small helper, <b>Ferry Connector</b>,
       reads only your YouTube Music sign-in from your browser and hands it to Ferry on this computer. It sends nothing anywhere else.</p>
-      <p class="need"><span><b>You need:</b> Chrome, Edge or Brave. Other browsers don't work yet.</span><span><b>Time:</b> about 2 minutes, once.</span></p>
-      <p>The helper isn't in the browser stores yet, so you add it by hand. You only do this once.</p>
+      <p class="need"><span><b>You need:</b> Chrome, Edge, Brave or Firefox. Safari doesn't work yet.</span><span><b>Time:</b> about 2 minutes, once.</span></p>
+      <p>The helper isn't in the browser stores yet, so you add it by hand. You only do this once. In Firefox it's a single click on a file Mozilla has signed; the other browsers need a few more steps.</p>
     <ol class="steps">
       <li class="step">
         <p>In Ferry, click <b>Connect YouTube Music</b>.</p>
@@ -65,6 +65,7 @@
         <button type="button" role="tab" id="tab-chrome" data-browser="chrome" aria-controls="panel-chrome" aria-selected="true">Chrome</button>
         <button type="button" role="tab" id="tab-edge" data-browser="edge" aria-controls="panel-edge" aria-selected="false" tabindex="-1">Edge</button>
         <button type="button" role="tab" id="tab-brave" data-browser="brave" aria-controls="panel-brave" aria-selected="false" tabindex="-1">Brave</button>
+        <button type="button" role="tab" id="tab-firefox" data-browser="firefox" aria-controls="panel-firefox" aria-selected="false" tabindex="-1">Firefox</button>
       </div>
       <section class="tabpanel" id="panel-chrome" role="tabpanel" aria-labelledby="tab-chrome" tabindex="0">
         <h2 class="panel-title">Chrome</h2>
@@ -221,8 +222,33 @@
       </li>
     </ol>
       </section>
+      <section class="tabpanel" id="panel-firefox" role="tabpanel" aria-labelledby="tab-firefox" tabindex="0">
+        <h2 class="panel-title">Firefox</h2>
+    <ol class="steps" start="2" style="counter-reset: step 1">
+      <li class="step">
+        <p>Ferry shows a button for each browser. Click <b>Add to Firefox</b>. Firefox opens and asks if you want to add <b>Ferry Connector</b>.</p>
+        <figure><img width="505" height="366" src="assets/guide/firefox-01-add-prompt.png" alt="Firefox asks: Add Ferry Connector? It lists what the helper may do and says the developer declares no data collection. The Add button is circled." loading="lazy" decoding="async"></figure>
+        <p class="tip">Ferry hands Firefox a helper file that Mozilla has signed, so there is no Developer mode and no folder to pick. On Linux, Ferry first copies the file to your Downloads folder, so Firefox from Snap can read it.</p>
+      </li>
+      <li class="step">
+        <p>Click <b>Add</b>. When Firefox says Ferry Connector was added, click <b>Okay, Got it</b>.</p>
+      </li>
+      <li class="step">
+        <p>Look for the Ferry icon next to the address bar. If it isn't there, click the puzzle piece, then the gear next to <b>Ferry Connector</b>, then <b>Pin to Toolbar</b>.</p>
+        <p class="tip">The helper works even if its icon is hidden. Pinning just makes it easier to check on.</p>
+      </li>
+      <li class="step">
+        <p>Go to <a href="https://music.youtube.com">music.youtube.com</a> in Firefox and sign in, if you aren't already.</p>
+        <p class="tip">Use the same browser you just added the helper to.</p>
+      </li>
+      <li class="step">
+        <p>Go back to Ferry: the YouTube Music card says <b>Connected</b> by itself.</p>
+        <figure><img width="2200" height="1520" src="assets/guide/app-07-connected.png" alt="The Ferry window with both cards showing Connected." loading="lazy" decoding="async"></figure>
+      </li>
+    </ol>
+      </section>
       <div class="note" id="developer-mode">
-        <h2>Keep Developer mode on</h2>
+        <h2>Chrome, Edge and Brave: keep Developer mode on</h2>
         <ul>
           <li>The helper only works while <b>Developer mode</b> is on. If you turn it off, the browser switches the helper off too.</li>
           <li>Your browser may show a message about developer mode extensions when it starts. Just close the message.

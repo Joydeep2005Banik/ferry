@@ -459,7 +459,8 @@ class TestLinuxApply:
         real_dir.mkdir()
         target = real_dir / "Ferry.AppImage"
         target.write_bytes(b"old-app")
-        os.chmod(target, 0o644)  # verify | 0o700 keeps group/other read bits -> 0o744
+        os.chmod(target, 0o644)  # verify | 0o700 keeps group/other read bits -> 0o744 on POSIX
+        expected_mode = stat.S_IMODE(target.stat().st_mode) | 0o700
         symlink = tmp_path / "ferry"
         symlink.symlink_to(target)
 
@@ -503,13 +504,17 @@ class TestLinuxApply:
             http_get=fake_get, spawn_linux=fake_spawn, quit_fn=fake_quit,
         )
         ctrl.check_for_updates(force=True, reason="manual")
-        with patch.object(up.os, "fsync", wraps=os.fsync) as fsync_spy:
+        with patch.object(up.os, "fsync", wraps=os.fsync) as fsync_spy, \
+             patch.object(up.os, "chmod", wraps=os.chmod) as chmod_spy:
             ctrl.start_update()
             fsync_spy.assert_called_once()
+            chmod_spy.assert_called_once()
+            assert chmod_spy.call_args.args[1] == expected_mode
 
         assert symlink.is_symlink() and symlink.resolve() == target
         assert target.read_bytes() == new_bytes
-        assert stat.S_IMODE(target.stat().st_mode) == 0o744
+        if not sys.platform.startswith("win"):
+            assert stat.S_IMODE(target.stat().st_mode) == 0o744
         assert events[0] == "cleanup"
         assert events[1] == "lock_released"
         spawn_event = [e for e in events if isinstance(e, tuple) and e[0] == "spawn"][0]
